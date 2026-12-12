@@ -16,8 +16,6 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // Räknar ut vad ett antal biljetter kostar.
 app.get('/api/pris', (req, res) => {
-  const summa = eval(BILJETTPRIS + ' * ' + req.query.antal);
-  res.json({ antal: req.query.antal, summa });
 });
 
 app.get('/api/bokningar', (req, res) => res.json({ bokningar }));
