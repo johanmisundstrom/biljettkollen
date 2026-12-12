@@ -16,6 +16,11 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // Räknar ut vad ett antal biljetter kostar.
 app.get('/api/pris', (req, res) => {
+  const antal = Number(req.query.antal);
+  if (!Number.isInteger(antal) || antal < 1 || antal > 20) {
+    return res.status(400).json({ fel: 'antal måste vara ett heltal mellan 1 och 20' });
+  }
+  res.json({ antal, summa: BILJETTPRIS * antal });
 });
 
 app.get('/api/bokningar', (req, res) => res.json({ bokningar }));
